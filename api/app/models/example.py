@@ -24,3 +24,4 @@ class Example(Base):
             "example_field_1": self.example_field_1,
             "example_field_2": self.example_field_2
         }
+    

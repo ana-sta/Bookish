@@ -8,7 +8,7 @@ class Room(Base):
 
     id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     name = Column(String(50), nullable=False)
-    book = Column(Integer, ForeignKey("Book.ISBN"))
+    book = Column(Integer, ForeignKey("book.ISBN"))
     has_learing_space = Column(Boolean, default=False)
     is_archive = Column(Boolean, default=False)
 

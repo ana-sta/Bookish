@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, ForeignKey
+from sqlalchemy import Column, Integer, ForeignKey
 
 from app.helpers.database import Base
 from app.models.room import Room
@@ -8,8 +8,8 @@ class Library(Base):
     __tablename__ = "library"
 
     id = Column(Integer, primary_key=True, index=True, autoincrement=True)
-    room = Column(Integer, ForeignKey("Room.id"))
-    employee = Column(Integer, ForeignKey("Employee.id"))
+    room = Column(Integer, ForeignKey("room.id"))
+    employee = Column(Integer, ForeignKey("employee.id"))
 
     def __init__(self, room, employee):
         self.room = room

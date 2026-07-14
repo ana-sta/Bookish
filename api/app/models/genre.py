@@ -6,7 +6,7 @@ class Genre(Base):
     __tablename__ = "genre"
 
     id = Column(Integer, primary_key=True, index=True, autoincrement=True)
-    type = Column(String(50), nullable=False)
+    type = Column(String(50), nullable=False, unique=True)
 
     def __init__(self, type):
         self.type = type

@@ -1,7 +1,7 @@
 from sqlalchemy import Column, Integer, String, ForeignKey
 
 from app.helpers.database import Base
-from app.models.burrowed_item import BurrowedItem
+from app.models.borrowed_item import BorrowedItem
 
 class User(Base):
     __tablename__ = "user"
@@ -10,7 +10,7 @@ class User(Base):
     username = Column(String(100), nullable=False)
     email = Column(String(100), nullable=False)
     password = Column(String(100), nullable=False)
-    burrowed_item = Column(Integer, ForeignKey("BurrowedItem.id"))
+    borrowed_item = Column(Integer, ForeignKey("borrowed_item.id"))
     
     def __init__(self, username, email, password, burrowed_item):
         self.username = username
@@ -27,5 +27,5 @@ class User(Base):
             "username": self.username,
             "email": self.email,
             "password": self.password,
-            "burrowed_item": self.burrowed_item
+            "borrowed_item": self.borrowed_item
         }

@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, ForeignKey
+from sqlalchemy import Column, Integer, ForeignKey
 
 from app.helpers.database import Base
 from app.models.book import Book
@@ -8,8 +8,8 @@ class WrittenBy(Base):
     __tablename__ = "written_by"
 
     id = Column(Integer, primary_key=True, index=True, autoincrement=True)
-    book = Column(Integer, ForeignKey("Book.ISBN"))
-    author = Column(Integer, ForeignKey("Author.id"))
+    book = Column(Integer, ForeignKey("book.ISBN"))
+    author = Column(Integer, ForeignKey("author.id"))
 
     def __init__(self, book, author):
         self.book = book
