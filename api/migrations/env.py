@@ -7,6 +7,17 @@ from app.helpers.database import Base
 from app.helpers.database_connection_string import get_database_connection_string
 
 from app.models.example import Example
+from app.models.author import Author
+from app.models.genre import Genre
+from app.models.edition import Edition
+from app.models.employee import Employee
+from app.models.book import Book
+from app.models.borrowed_item import BorrowedItem
+from app.models.user import User
+from app.models.room import Room
+from app.models.library import Library
+from app.models.written_by import WrittenBy
+
 
 def run_migrations_offline(context: Any, config: Any, target_metadata: Any):
     pass
